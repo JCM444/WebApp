@@ -7,6 +7,7 @@ def init_db(app):
 
     from features.identity.models import User
     from features.organization.models import StudySession
+    from features.participation.models import participation
 
     with app.app_context():
         db.create_all()
