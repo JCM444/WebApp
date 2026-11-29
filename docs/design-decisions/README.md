@@ -4,3 +4,4 @@
 
 - [00: Wie verifizieren wir die Hochschulzugehörigkeit?](dd-00.md) (Ahmed Bauer)
 - [01: Wie binden wir die relationale Datenbank an? Rohes SQL vs. SQLAlchemy](dd-01.md) (Helen Wolf)
+- [02: Wie strukturieren wir die Navigation zwischen dem Finden, Organisieren und Verwalten von Lernsessions?](dd-02.md) (Johannes Müller)
