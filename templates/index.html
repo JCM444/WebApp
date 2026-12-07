@@ -11,7 +11,7 @@
     <p class="text-primary fs-5">Finde passende Lernsessions oder organisiere selbst eine Lerngruppe.</p>
     <div class="d-flex gap-3">
       <a class="btn btn-primary" href="{{ url_for('discovery.index') }}">Lernsession finden</a>
-      <a class="btn btn-outline-primary" href="#">Session organisieren</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('organization.create_session') }}">Session organisieren</a>
     </div>
   </div>
 </div>
