@@ -3,5 +3,61 @@
 {% block title %}Neue Lernsession – Study Circle{% endblock %}
 
 {% block content %}
-  <h1 class="display-5 fw-semibold text-primary">Neue Lernsession</h1>
+  <h1 class="display-5 fw-semibold text-primary">Neue Session organisieren</h1>
+  <p>Setze Thema, Zeit und Ort fest - andere Studierende können direkt beitreten.</p>
+
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="row g-4 mt-4">
+
+      <div class="col-md-4">
+        {{ form.module.label(class="form-label") }}
+        {{ form.module(class="form-select") }}
+      </div>
+
+      <div class="col-md-8">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+      </div>
+
+    </div>
+
+    <div class="row mt-4">
+      <div class="col">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control") }}
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-6">
+        {{ form.date.label(class="form-label") }}
+        {{ form.date(class="form-control") }}
+      </div>
+
+      <div class="col-md-6">
+        {{ form.time.label(class="form-label") }}
+        {{ form.time(class="form-control") }}
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-6">
+        {{ form.location.label(class="form-label") }}
+        {{ form.location(class="form-control") }}
+      </div>
+
+      <div class="col-md-3">
+        {{ form.format.label(class="form-label") }}
+        {{ form.format(class="form-select") }}
+      </div>
+
+      <div class="col-md-3">
+        {{ form.max_participants.label(class="form-label") }}
+        {{ form.max_participants(class="form-control") }}
+      </div>
+    </div>
+
+    {{ form.submit(class="btn btn-primary mt-4") }}
+  </form>
 {% endblock %}
