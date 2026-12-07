@@ -5,6 +5,7 @@ from requests import RequestException
 
 from db import db
 from .auth import current_user, login_user
+from .demo import DEMO_USERS, get_demo_user
 from .forms import DisplayNameForm
 from .models import User
 from .studid import create_verification, get_verification
@@ -14,7 +15,7 @@ bp = Blueprint("identity", __name__, template_folder="templates")
 
 @bp.route('/login')
 def login():
-    return render_template("identity/login.html")
+    return render_template("identity/login.html", demo_users=DEMO_USERS)
 
 @bp.route("/login/start")
 def start_login():
@@ -62,6 +63,15 @@ def callback():
         session.clear()
         session["pending_identifier"] = identifier
         return redirect(url_for("identity.register"))
+
+    login_user(user)
+    return redirect(url_for("index"))
+
+@bp.post("/login/demo/<key>")
+def demo_login(key):
+    user = get_demo_user(key)
+    if user is None:
+        abort(404)
 
     login_user(user)
     return redirect(url_for("index"))
