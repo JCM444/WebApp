@@ -20,11 +20,14 @@ def login():
 @bp.route("/login/start")
 def start_login():
     token = secrets.token_urlsafe(32)
-    
-    verification = create_verification(
-        token,
-        url_for("identity.callback", _external=True)
-)
+
+    try:
+        verification = create_verification(
+            token,
+            url_for("identity.callback", _external=True),
+        )
+    except RequestException:
+        abort(502, "studid error.")
 
     session["verification_id"] = verification["id"]
     session["verification_token"] = token
@@ -45,7 +48,7 @@ def callback():
     except RequestException:
         abort(502, "studid error.")
 
-    identity = result.get("session")
+    identity = result.get("session") or {}
 
     # remove used verification tokens
     session.pop("verification_id", None)
