@@ -1,0 +1,14 @@
+{% macro session_row(s, past=false, note=none) %}
+  <div class="session-row {% if past %}is-past{% endif %}">
+    <div>
+      <div class="session-start">{{ s.date.strftime('%H:%M') }}</div>
+      {% if s.end %}<small>bis {{ s.end.strftime('%H:%M') }}</small>{% endif %}
+    </div>
+    <div>
+      <div class="session-name">{{ s.title }}</div>
+      <div class="session-module">{{ s.module }}{% if note %} · {{ note }}{% endif %}</div>
+    </div>
+    <div class="session-place">{{ s.location }}</div>
+    <div class="session-extra">{{ caller() if caller else "" }}</div>
+  </div>
+{% endmacro %}
