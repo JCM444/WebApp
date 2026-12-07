@@ -5,6 +5,7 @@ from requests import RequestException
 
 from db import db
 from .auth import current_user, login_user
+from .demo import DEMO_USERS, get_demo_user
 from .forms import DisplayNameForm
 from .models import User
 from .studid import create_verification, get_verification
@@ -14,16 +15,19 @@ bp = Blueprint("identity", __name__, template_folder="templates")
 
 @bp.route('/login')
 def login():
-    return render_template("identity/login.html")
+    return render_template("identity/login.html", demo_users=DEMO_USERS)
 
 @bp.route("/login/start")
 def start_login():
     token = secrets.token_urlsafe(32)
-    
-    verification = create_verification(
-        token,
-        url_for("identity.callback", _external=True)
-)
+
+    try:
+        verification = create_verification(
+            token,
+            url_for("identity.callback", _external=True),
+        )
+    except RequestException:
+        abort(502, "studid error.")
 
     session["verification_id"] = verification["id"]
     session["verification_token"] = token
@@ -44,7 +48,7 @@ def callback():
     except RequestException:
         abort(502, "studid error.")
 
-    identity = result.get("session")
+    identity = result.get("session") or {}
 
     # remove used verification tokens
     session.pop("verification_id", None)
@@ -62,6 +66,15 @@ def callback():
         session.clear()
         session["pending_identifier"] = identifier
         return redirect(url_for("identity.register"))
+
+    login_user(user)
+    return redirect(url_for("index"))
+
+@bp.post("/login/demo/<key>")
+def demo_login(key):
+    user = get_demo_user(key)
+    if user is None:
+        abort(404)
 
     login_user(user)
     return redirect(url_for("index"))

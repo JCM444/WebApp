@@ -13,6 +13,7 @@
   Mit studid anmelden
 </a>
 
+{% if demo_users %}
 <div class="container border border-danger p-3 my-4">
   <h5 class="text-danger">Demozugänge</h5>
 
@@ -20,23 +21,24 @@
     <thead>
       <tr>
         <th>Name</th>
-        <th>Szenario</th>
         <th>Aktion</th>
       </tr>
     </thead>
     <tbody>
+      {% for key, name in demo_users.items() %}
       <tr>
-        <td>Johannes</td>
-        <td>Session finden und beitreten</td>
-        <td><button class="btn btn-outline-primary">Einloggen</button></td>
+        <td>{{ name }}</td>
+        <td>
+          <form method="post" action="{{ url_for('identity.demo_login', key=key) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-primary">Einloggen</button>
+          </form>
+        </td>
       </tr>
-      <tr>
-        <td>Sarah</td>
-        <td>Session erstellen und verwalten</td>
-        <td><a class="btn btn-outline-primary">Einloggen</a></td>
-      </tr>
+      {% endfor %}
     </tbody>
   </table>
 </div>
+{% endif %}
 
 {% endblock %}
