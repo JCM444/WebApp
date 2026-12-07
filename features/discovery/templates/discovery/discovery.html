@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %} Entdecken – Study Circle{% endblock %}
+{% block title %}Entdecken – Study Circle{% endblock %}
 
 {% block content %}
 <h1>Sessions entdecken</h1>
-{%for s in sessions %}
-<div>   
-    <h2>{{s.title}}</h2>
-    <p>{{s.module}}, {{s.date.strftime("%d.%m.%Y %H:%M")}}Uhr</p>
-</div>
-{%else%}
-<p>Keine Sessions vorhanden</p>
-{%endfor%}
 
-{%endblock%}
+{% for s in sessions %}
+  <div>
+    <h2>{{ s.title }}</h2>
+    <p>{{ s.date.strftime("%d.%m.%Y, %H:%M") }} Uhr, {{ s.location or "Ort folgt" }}, max. {{ s.max_participants }} Personen</p>
+  </div>
+{% else %}
+  <p>Keine Sessions vorhanden.</p>
+{% endfor %}
+{% endblock %}
