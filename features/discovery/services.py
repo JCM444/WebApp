@@ -1,12 +1,24 @@
 from datetime import datetime
 from db import db
 from features.organization.models import StudySession
+from features.participation.models import participation
+
 
 def get_all_sessions():
     """Alle kommenden, nicht abgesagten Sessions, nach Datum sortiert."""
     return db.session.execute(
         db.select(StudySession)
-        .where(StudySession.cancelled_at.is_(None))
+        .filter_by(cancelled_at=None)
         .where(StudySession.date >= datetime.now())
         .order_by(StudySession.date)
     ).scalars().all()
+
+
+def count_participants(session_id):
+    """Wie viele Personen sind einer Session beigetreten?"""
+    return db.session.execute(
+        db.select(db.func.count())
+        .select_from(participation)
+        .where(participation.c.study_session_id == session_id)
+    ).scalar()
+

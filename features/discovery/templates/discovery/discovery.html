@@ -1,17 +1,34 @@
 {% extends "base.html" %}
-
 {% from "macros/sessions.html" import session_row %}
 
 {% block title %}Entdecken – Study Circle{% endblock %}
 
 {% block content %}
-<h1>Sessions entdecken</h1>
+<div class="d-flex justify-content-between align-items-end mb-5">
+  <div>
+    <h1 class="display-5 fw-bold text-primary mb-1">Finde deine nächste Lernsession</h1>
+    <p class="fs-5 text-primary mb-0">Passende Lernpartner, konkrete Module und Termine – alles an einem Ort.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('organization.create_session') }}">Session organisieren</a>
+</div>
 
-{% for s in sessions %}
+
+  {% for s in sessions %}
+  {% set taken = count_participants(s.id) %}
   {% call session_row(s) %}
-      max. {{ s.max_participants }} Personen
+    <div>{{ s.max_participants - taken }} frei</div>
+    <div class="mini-seats">
+      {% for i in range(s.max_participants) %}
+        <span class="{% if i < taken %}taken{% endif %}"></span>
+      {% endfor %}
+    </div>
   {% endcall %}
 {% else %}
-  <p>Keine Sessions vorhanden.</p>
+  <p class="text-primary">Keine Sessions vorhanden.</p>
 {% endfor %}
+
+<p class="mt-5 text-primary">
+  Noch nichts Passendes gefunden?
+  <a class="fw-semibold text-primary" href="{{ url_for('organization.create_session') }}">Starte selbst eine Lernsession.</a>
+</p>
 {% endblock %}

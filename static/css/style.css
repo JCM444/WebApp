@@ -102,3 +102,37 @@ mark {
     --bs-btn-active-bg: var(--sc-primary);
     --bs-btn-active-border-color: var(--sc-primary);
 }
+
+/* Session-Liste (Macro session_row) */
+.session-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 260px 170px;
+    align-items: center;
+    padding: 20px 0 32px;
+    color: var(--sc-primary);
+}
+
+.session-start {
+    font-size: 44px;
+    font-weight: 700;
+}
+
+.session-name {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.mini-seats {
+    display: flex;
+    gap: 4px;
+}
+
+.mini-seats span {
+    width: 20px;
+    height: 6px;
+    background-color: #d4dbe7;
+}
+
+.mini-seats span.taken {
+    background-color: var(--sc-highlight);
+}
