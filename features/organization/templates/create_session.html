@@ -12,7 +12,15 @@
 
       <div class="col-md-4">
         {{ form.module.label(class="form-label") }}
-        {{ form.module(class="form-select") }}
+        {{ form.module(class="form-control", list="module-options") }}
+        <datalist id="module-options">
+          {% for module in modules %}
+            <option value="{{ module.name }}"></option>
+          {% endfor %}
+        </datalist>
+        {% for error in form.module.errors %}
+          <div class="invalid-feedback d-block">{{ error }}</div>
+        {% endfor %}
       </div>
 
       <div class="col-md-8">

@@ -5,9 +5,8 @@ from datetime import date, time
 
 
 class CreateSessionForm(FlaskForm):
-    module = SelectField(
+    module = StringField(
         "Modul",
-        choices=[],
         validators=[DataRequired()],
     )
     title = StringField(

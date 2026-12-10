@@ -15,28 +15,30 @@ def create_session():
     modules = db.session.scalars(
         db.select(Module).order_by(Module.name)
     ).all()
-    form.module.choices = [("", "Bitte Modul wählen")] + [
-        (str(module.id), module.name)
-        for module in modules
-    ]
 
     if form.validate_on_submit():
-        study_session = StudySession(
-            title=form.title.data,
-            description=form.description.data,
-            date=datetime.combine(form.date.data, form.time.data),
-            organizer_id=current_user().id,
-            location=form.location.data,
-            format=form.format.data,
-            module_id=int(form.module.data),
-            max_participants=form.max_participants.data,
+        module_id = db.session.scalar(
+            db.select(Module.id).where(Module.name == form.module.data)
         )
-        db.session.add(study_session)
-        db.session.commit()
+        if module_id is None:
+            form.module.errors.append("Bitte ein gültiges Modul auswählen.")
+        else:
+            study_session = StudySession(
+                title=form.title.data,
+                description=form.description.data,
+                date=datetime.combine(form.date.data, form.time.data),
+                organizer_id=current_user().id,
+                location=form.location.data,
+                format=form.format.data,
+                module_id=module_id,
+                max_participants=form.max_participants.data,
+            )
+            db.session.add(study_session)
+            db.session.commit()
 
-        return redirect(url_for("organization.create_session"))
+            return redirect(url_for("organization.create_session"))
         
-    return render_template('create_session.html', form=form)
+    return render_template('create_session.html', form=form, modules=modules)
 
 @bp.get("/meine-sessions/organisiert")
 def organized_sessions():
