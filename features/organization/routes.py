@@ -37,3 +37,18 @@ def create_session():
         return redirect(url_for("organization.create_session"))
         
     return render_template('create_session.html', form=form)
+
+@bp.get("/meine-sessions/organisiert")
+def organized_sessions():
+    user = current_user()
+    sessions = db.session.scalars(
+        db.select(StudySession)
+        .where(StudySession.organizer_id == user.id)
+        .order_by(StudySession.date.desc())
+    ).all()
+
+    return render_template(
+        "organized_sessions.html",
+        active_tab="organized",
+        sessions=sessions,
+    )

@@ -1,0 +1,15 @@
+{% extends "my_sessions_layout.html" %}
+
+{% from "macros/sessions.html" import session_row %}
+
+{% block title %}Von mir organisiert{% endblock %}
+
+{% block tab_content %}
+  {% for session in sessions %}
+    {% call session_row(session) %}
+      max. {{ session.max_participants }} Personen
+    {% endcall %}
+  {% else %}
+    <p>Du hast noch keine Session organisiert.</p>
+  {% endfor %}
+{% endblock %}

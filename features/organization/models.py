@@ -12,7 +12,9 @@ class StudySession(db.Model):
     module_id = db.Column(db.Integer, db.ForeignKey('module.id'), nullable=False)
     max_participants = db.Column(db.Integer, nullable=False)
     cancelled_at = db.Column(db.DateTime, nullable=True)
+    module = db.relationship("Module", back_populates="sessions")
 
 class Module(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    sessions = db.relationship("StudySession", back_populates="module")
