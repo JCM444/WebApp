@@ -7,6 +7,20 @@
 {% block tab_content %}
   {% for session in sessions %}
     {% call session_row(session) %}
+
+    {% if session.cancelled_at is none %}
+      <form method="post" action="{{ url_for('organization.cancel_session', session_id=session.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Session absagen</button>
+      </form>
+    {% else %}
+      <p class="text-danger">Session abgesagt am {{ session.cancelled_at.strftime('%d.%m.%Y') }}</p>
+    {% endif %}
+
+
+
+
+
       max. {{ session.max_participants }} Personen
     {% endcall %}
   {% else %}

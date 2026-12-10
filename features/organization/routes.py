@@ -52,3 +52,16 @@ def organized_sessions():
         active_tab="organized",
         sessions=sessions,
     )
+
+@bp.post("/meine-sessions/organisiert/<int:session_id>/cancel")
+def cancel_session(session_id):
+    user = current_user()
+    session = db.session.get(StudySession, session_id)
+
+    if session is None or session.organizer_id != user.id:
+        return redirect(url_for("organization.organized_sessions"))
+
+    session.cancelled_at = datetime.now()
+    db.session.commit()
+
+    return redirect(url_for("organization.organized_sessions"))
