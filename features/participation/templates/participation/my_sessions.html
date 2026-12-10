@@ -1,9 +1,8 @@
-{%- extends "base.html" -%}
+{% extends "my_sessions_layout.html" %}
 
 {% block title %}Meine Sessions - Study Circle{% endblock %}
 
-{% block content %}
- <h1 class="display-5 fw-semibold text-primary">Meine Sessions</h1>
- <h2 class="h4 mt-4">Meine Teilnahmen</h2>
- <p>Hier erscheint eine Liste Ihrer Teilnahmen an verschiedenen Sessions.</p>
- {% endblock %}
+{% block tab_content %}
+  <h2 class="h4">Meine Teilnahmen</h2>
+  <p>Hier erscheint eine Liste Ihrer Teilnahmen an verschiedenen Sessions.</p>
+{% endblock %}

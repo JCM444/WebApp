@@ -136,3 +136,22 @@ mark {
 .mini-seats span.taken {
     background-color: var(--sc-highlight);
 }
+
+.my-sessions-tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid #ccc;
+}
+
+.my-sessions-tab {
+    color: #74819A;
+    text-decoration: none;
+    padding-bottom: 8px;
+    border-bottom: 3px solid transparent;
+}
+
+.my-sessions-tab.active {
+    color: var(--sc-primary);
+    font-weight: 600;
+    border-bottom-color: var(--sc-primary);
+}

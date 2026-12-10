@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="display-5 fw-semibold text-primary">Meine Sessions</h1>
+  <p>Alle Termine und Teilnahmen an einem Ort – transparent und leicht zu verwalten.</p>
+
+  <nav class="my-sessions-tabs mt-4" aria-label="Meine Sessions">
+    <a
+      class="my-sessions-tab{% if active_tab == 'participations' %} active{% endif %}"
+      href="{{ url_for('participation.my_sessions') }}">
+      Meine Teilnahmen
+    </a>
+    <a
+      class="my-sessions-tab{% if active_tab == 'organized' %} active{% endif %}"
+      href="{{ url_for('organization.organized_sessions') }}">
+      Von mir organisiert
+    </a>
+  </nav>
+
+  <div class="mt-4">
+    {% block tab_content %}{% endblock %}
+  </div>
+{% endblock %}
