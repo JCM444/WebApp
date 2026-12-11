@@ -13,16 +13,8 @@
 </div>
 
 
-  {% for s in sessions %}
-  {% set taken = count_participants(s.id) %}
-  {% call session_row(s) %}
-    <div>{{ s.max_participants - taken }} frei</div>
-    <div class="mini-seats">
-      {% for i in range(s.max_participants) %}
-        <span class="{% if i < taken %}taken{% endif %}"></span>
-      {% endfor %}
-    </div>
-  {% endcall %}
+{% for s in sessions %}
+  {{ session_row(s, taken=count_participants(s.id)) }}
 {% else %}
   <p class="text-primary">Keine Sessions vorhanden.</p>
 {% endfor %}

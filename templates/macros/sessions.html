@@ -1,4 +1,4 @@
-{% macro session_row(s, past=false, note=none, actions=none) %}
+{% macro session_row(s, past=false, note=none, actions=none, taken=none) %}
   <div class="border-bottom border-2 border-primary pt-3">
     <h2 class="fs-6 fw-semibold text-primary">{{ s.date | german_date }}</h2>
 
@@ -12,7 +12,17 @@
         <div class="session-module">{{ s.module.name }}{% if note %}, {{ note }}{% endif %}</div>
       </div>
       <div class="session-place">{{ s.location }}</div>
-      <div class="session-status">{{ caller() if caller else "" }}</div>
+      <div class="session-status">
+        {% if taken is not none %}
+          <div>{{ s.max_participants - taken }} frei</div>
+          <div class="mini-seats">
+            {% for i in range(s.max_participants) %}
+              <span class="{% if i < taken %}taken{% endif %}"></span>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {{ caller() if caller else "" }}
+      </div>
       {% if actions is not none %}
         <div class="session-actions">{{ actions }}</div>
       {% endif %}
