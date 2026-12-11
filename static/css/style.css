@@ -123,6 +123,19 @@ mark {
     color: var(--sc-primary);
 }
 
+/* spalte 5 nur das macro "actions" bekommt*/
+.session-row.has-actions {
+    grid-template-columns: 160px 1fr 260px 220px 160px;
+}
+.session-actions {
+        justify-self: end;
+}
+/*vergangene Sessions grau*/
+.session-row.is-past .session-start,
+.session-row.is-past .session-main{
+    color: #74819A
+}
+
 .session-start {
     font-size: 44px;
     font-weight: 700;
