@@ -15,6 +15,17 @@
     height: 80px;
     --bs-navbar-color: #fff;
     --bs-navbar-hover-color: rgb(255 255 255 / 70%);
+    --bs-navbar-active-color: var(--sc-primary);
+}
+
+.navbar .nav-link {
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+.navbar .nav-link.active {
+    font-weight: 600;
+    background-color: var(--sc-highlight);
 }
 
 .avatar {
