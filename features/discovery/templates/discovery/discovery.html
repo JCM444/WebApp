@@ -13,8 +13,32 @@
 </div>
 
 
+{% for message in get_flashed_messages() %}
+  <p class="alert alert-warning">{{ message }}</p>
+{% endfor %}
+
 {% for s in sessions %}
-  {{ session_row(s, taken=count_participants(s.id)) }}
+  {% set taken = count_participants(s.id) %}
+  {% set joined = s.id in joined_ids %}
+
+  {% set actions %}
+    {% if not joined and taken < s.max_participants %}
+      <form method="post"
+            action="{{ url_for('participation.join_session', session_id=s.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-primary btn-sm">Beitreten</button>
+      </form>
+    {% endif %}
+  {% endset %}
+
+  {% call session_row(s, taken=taken, actions=actions) %}
+    {% if joined %}
+      <span class="text-success">✓ Platz bestätigt</span>
+    {% elif taken >= s.max_participants %}
+      <span>Ausgebucht</span>
+    {% endif %}
+  {% endcall %}
+
 {% else %}
   <p class="text-primary">Keine Sessions vorhanden.</p>
 {% endfor %}

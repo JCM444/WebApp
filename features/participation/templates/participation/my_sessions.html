@@ -1,8 +1,44 @@
 {% extends "my_sessions_layout.html" %}
 
-{% block title %}Meine Sessions - Study Circle{% endblock %}
+{% from "macros/sessions.html" import session_row %}
+
+{% block title %}Meine Teilnahmen - Study Circle{% endblock %}
 
 {% block tab_content %}
-  <h2 class="h4">Meine Teilnahmen</h2>
-  <p>Hier erscheint eine Liste Ihrer Teilnahmen an verschiedenen Sessions.</p>
+
+  {% for session in sessions %}
+
+    {% set past = session.date <= now %}
+    {% set actions = "" %}
+
+    {% if not past and session.cancelled_at is none %}
+      {% set actions %}
+        <form method="post"
+              action="{{ url_for('participation.leave_session', session_id=session.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline-danger btn-sm">
+            Teilnahme absagen
+          </button>
+        </form>
+      {% endset %}
+    {% endif %}
+
+    {% call session_row(session, past=past, actions=actions) %}
+
+      {% if session.cancelled_at is not none %}
+        <span class="text-danger">
+          Session abgesagt am {{ session.cancelled_at.strftime('%d.%m.%Y') }}
+        </span>
+      {% elif past %}
+        <span class="text-muted">Vergangen</span>
+      {% else %}
+        <span class="text-success">✓ Platz bestätigt</span>
+      {% endif %}
+
+    {% endcall %}
+
+  {% else %}
+    <p>Du nimmst aktuell an keiner Lernsession teil.</p>
+  {% endfor %}
+
 {% endblock %}
