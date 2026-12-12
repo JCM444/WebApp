@@ -179,3 +179,74 @@ mark {
     font-weight: 600;
     border-bottom-color: var(--sc-primary);
 }
+/* Detailansicht einer Lernsession */
+
+.session-description {
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.session-detail-card {
+    border: 2px solid #1B2447;
+    border-radius: 4px;
+    overflow: hidden;
+    color: #1B2447;
+}
+
+.session-detail-header {
+    background-color: #FFE23D;
+    color: #1B2447;
+    padding: 20px 24px;
+}
+
+.session-detail-time {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Profilbild des Organisators */
+
+.organizer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #1B2447;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Grafische Darstellung der Teilnehmerplätze */
+
+.detail-seats {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.detail-seats span {
+    flex: 1;
+    height: 10px;
+    border-radius: 2px;
+    background-color: #D4DBE7;
+}
+
+.detail-seats span.taken {
+    background-color: #FFE23D;
+}
+
+@media (max-width: 576px) {
+    .session-detail-time {
+        font-size: 32px;
+    }
+
+    .detail-seats {
+        gap: 4px;
+    }
+}

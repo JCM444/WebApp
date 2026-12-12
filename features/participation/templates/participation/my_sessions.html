@@ -23,7 +23,14 @@
       {% endset %}
     {% endif %}
 
-    {% call session_row(session, past=past, actions=actions) %}
+   {% call session_row(
+    session,
+    past=past,
+    actions=actions,
+    detail_url=url_for('discovery.session_detail',
+                       session_id=session.id,
+                       source='participations')
+) %}
 
       {% if session.cancelled_at is not none %}
         <span class="text-danger">

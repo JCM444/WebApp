@@ -6,7 +6,12 @@
 
 {% block tab_content %}
   {% for session in sessions %}
-    {% call session_row(session) %}
+    {% call session_row(
+    session,
+    detail_url=url_for('discovery.session_detail',
+                       session_id=session.id,
+                       source='organized')
+) %}
 
     {% if session.cancelled_at is none %}
       <form method="post" action="{{ url_for('organization.cancel_session', session_id=session.id) }}">

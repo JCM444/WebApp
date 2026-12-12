@@ -1,4 +1,4 @@
-{% macro session_row(s, past=false, note=none, actions=none, taken=none) %}
+{% macro session_row(s, past=false, note=none, actions=none, taken=none, detail_url=none) %}
   <div class="border-bottom border-2 border-primary pt-3">
     <h2 class="fs-6 fw-semibold text-primary">{{ s.date | german_date }}</h2>
 
@@ -8,7 +8,16 @@
         {% if s.end %}<small>bis {{ s.end.strftime('%H:%M') }}</small>{% endif %}
       </div>
       <div class="session-main">
-        <div class="session-name">{{ s.title }}</div>
+        <div class="session-name">
+    {% if detail_url %}
+    <a href="{{ detail_url }}"
+       class="text-primary text-decoration-none">
+      {{ s.title }}
+    </a>
+       {% else %}
+       {{ s.title }}
+       {% endif %}
+        </div>
         <div class="session-module">{{ s.module.name }}{% if note %}, {{ note }}{% endif %}</div>
       </div>
       <div class="session-place">{{ s.location }}</div>

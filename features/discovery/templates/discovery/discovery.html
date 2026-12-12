@@ -31,7 +31,12 @@
     {% endif %}
   {% endset %}
 
-  {% call session_row(s, taken=taken, actions=actions) %}
+  {% call session_row(
+    s,
+    taken=taken,
+    actions=actions,
+    detail_url=url_for('discovery.session_detail', session_id=s.id)
+) %}
     {% if joined %}
       <span class="text-success">✓ Platz bestätigt</span>
     {% elif taken >= s.max_participants %}
