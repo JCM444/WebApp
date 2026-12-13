@@ -3,6 +3,9 @@
     --sc-primary-hover: #2D3A72;
     --sc-highlight: #FFE23D;
     --sc-background: #fff;
+    --sc-muted: #74819A;
+    --sc-seat-free: #D4DBE7;
+    --sc-border: #ccc;
 
     --bs-primary: var(--sc-primary);
     --bs-primary-rgb: 27, 36, 71;
@@ -132,8 +135,8 @@ mark {
 }
 /*vergangene Sessions grau*/
 .session-row.is-past .session-start,
-.session-row.is-past .session-main{
-    color: #74819A
+.session-row.is-past .session-main {
+    color: var(--sc-muted);
 }
 
 .session-start {
@@ -154,7 +157,7 @@ mark {
 .mini-seats span {
     width: 20px;
     height: 6px;
-    background-color: #d4dbe7;
+    background-color: var(--sc-seat-free);
 }
 
 .mini-seats span.taken {
@@ -164,11 +167,11 @@ mark {
 .my-sessions-tabs {
     display: flex;
     gap: 24px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--sc-border);
 }
 
 .my-sessions-tab {
-    color: #74819A;
+    color: var(--sc-muted);
     text-decoration: none;
     padding-bottom: 8px;
     border-bottom: 3px solid transparent;
@@ -188,15 +191,15 @@ mark {
 }
 
 .session-detail-card {
-    border: 2px solid #1B2447;
+    border: 2px solid var(--sc-primary);
     border-radius: 4px;
     overflow: hidden;
-    color: #1B2447;
+    color: var(--sc-primary);
 }
 
 .session-detail-header {
-    background-color: #FFE23D;
-    color: #1B2447;
+    background-color: var(--sc-highlight);
+    color: var(--sc-primary);
     padding: 20px 24px;
 }
 
@@ -216,7 +219,7 @@ mark {
     height: 48px;
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: #1B2447;
+    background-color: var(--sc-primary);
     color: white;
     font-size: 18px;
     font-weight: 600;
@@ -234,11 +237,11 @@ mark {
     flex: 1;
     height: 10px;
     border-radius: 2px;
-    background-color: #D4DBE7;
+    background-color: var(--sc-seat-free);
 }
 
 .detail-seats span.taken {
-    background-color: #FFE23D;
+    background-color: var(--sc-highlight);
 }
 
 @media (max-width: 576px) {
