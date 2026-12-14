@@ -94,41 +94,7 @@
 
         <hr>
 
-        <div class="fs-5 fw-semibold">
-          {% if free == 1 %}
-            1 Platz frei
-          {% else %}
-            {{ free }} Plätze frei
-          {% endif %}
-        </div>
-
-        <div class="text-secondary mb-2">
-          {{ taken }} von {{ study_session.max_participants }}
-          Plätzen belegt
-        </div>
-
-        <div class="detail-seats">
-          {% for i in range(study_session.max_participants) %}
-            <span class="{% if i < taken %}taken{% endif %}"></span>
-          {% endfor %}
-        </div>
-
-        {% if participants %}
-          <p class="text-secondary mt-3 mb-0">
-            Dabei sind
-            {% for participant in participants %}
-              {{ participant.display_name or "Unbekannt" }}{% if not loop.last %}, {% endif %}
-            {% endfor %}
-          </p>
-        {% elif taken == 0 %}
-          <p class="text-secondary mt-3 mb-0">
-            Noch keine Teilnehmer.
-          </p>
-        {% endif %}
-
-        <hr class="my-4">
-
-        {% if study_session.cancelled_at is not none %}
+                {% if study_session.cancelled_at is not none %}
 
           <p class="text-danger fw-semibold mb-0">
             Session abgesagt
@@ -140,37 +106,74 @@
             Session vergangen
           </p>
 
-        {% elif joined %}
-
-          <p class="text-success fw-semibold text-center mb-0">
-            ✓ Platz bestätigt
-          </p>
-
-        {% elif free <= 0 %}
-
-          <button class="btn btn-secondary w-100" disabled>
-            Ausgebucht
-          </button>
-
         {% else %}
 
-          <form method="post"
-                action="{{ url_for('participation.join_session',
-                                   session_id=study_session.id) }}">
+          <div class="fs-5 fw-semibold">
+            {% if free == 1 %}
+              1 Platz frei
+            {% else %}
+              {{ free }} Plätze frei
+            {% endif %}
+          </div>
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
+          <div class="text-secondary mb-2">
+            {{ taken }} von {{ study_session.max_participants }}
+            Plätzen belegt
+          </div>
 
-            <button type="submit"
-                    class="btn btn-primary w-100">
-              Jetzt beitreten
+          <div class="detail-seats">
+            {% for i in range(study_session.max_participants) %}
+              <span class="{% if i < taken %}taken{% endif %}"></span>
+            {% endfor %}
+          </div>
+
+          {% if participants %}
+            <p class="text-secondary mt-3 mb-0">
+              Dabei sind
+              {% for participant in participants %}
+                {{ participant.display_name or "Unbekannt" }}{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            </p>
+          {% elif taken == 0 %}
+            <p class="text-secondary mt-3 mb-0">
+              Noch keine Teilnehmer.
+            </p>
+          {% endif %}
+
+          <hr class="my-4">
+
+          {% if joined %}
+
+            <p class="text-success fw-semibold text-center mb-0">
+              ✓ Platz bestätigt
+            </p>
+
+          {% elif free <= 0 %}
+
+            <button class="btn btn-secondary w-100" disabled>
+              Ausgebucht
             </button>
 
-          </form>
+          {% else %}
+
+            <form method="post"
+                  action="{{ url_for('participation.join_session',
+                                     session_id=study_session.id) }}">
+
+              <input type="hidden"
+                     name="csrf_token"
+                     value="{{ csrf_token() }}">
+
+              <button type="submit"
+                      class="btn btn-primary w-100">
+                Jetzt beitreten
+              </button>
+
+            </form>
+
+          {% endif %}
 
         {% endif %}
-
       </div>
     </div>
 
