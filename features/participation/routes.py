@@ -33,9 +33,12 @@ def join_session(session_id):
     p = participation.c
 
     taken = (
-        db.select(db.func.count())
+        db.select(db.func.count() + 1)
         .select_from(participation)
-        .where(p.study_session_id == session_id)
+        .where(
+            p.study_session_id == StudySession.id,
+            p.user_id != StudySession.organizer_id,
+        )
         .scalar_subquery()
     )
 
