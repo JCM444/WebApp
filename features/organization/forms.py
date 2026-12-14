@@ -35,7 +35,7 @@ class CreateSessionForm(FlaskForm):
     )
     max_participants = IntegerField(
         "Maximale Teilnehmerzahl",
-        validators=[DataRequired(), NumberRange(min=1, max=15)],
-        render_kw={"min": 1, "max": 15, "placeholder": "z.B. 10"},
+        validators=[DataRequired(), NumberRange(min=2, max=15)],
+        render_kw={"min": 2, "max": 15, "placeholder": "z.B. 10"},
     )
     submit = SubmitField("Speichern")

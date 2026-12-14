@@ -22,21 +22,28 @@ def create_session():
         )
         if module_id is None:
             form.module.errors.append("Bitte ein gültiges Modul auswählen.")
-        else:
-            study_session = StudySession(
-                title=form.title.data,
-                description=form.description.data,
-                date=datetime.combine(form.date.data, form.time.data),
-                organizer_id=current_user().id,
-                location=form.location.data,
-                format=form.format.data,
-                module_id=module_id,
-                max_participants=form.max_participants.data,
-            )
-            db.session.add(study_session)
-            db.session.commit()
+            return render_template('create_session.html', form=form, modules=modules)
 
-            return redirect(url_for("organization.create_session"))
+        session_dt = datetime.combine(form.date.data, form.time.data)
+        if session_dt <= datetime.now():
+            form.date.errors.append("Das Datum und die Uhrzeit müssen in der Zukunft liegen.")
+            return render_template('create_session.html', form=form, modules=modules)
+
+
+        study_session = StudySession(
+            title=form.title.data,
+            description=form.description.data,
+            date=datetime.combine(form.date.data, form.time.data),
+            organizer_id=current_user().id,
+            location=form.location.data,
+            format=form.format.data,
+            module_id=module_id,
+            max_participants=form.max_participants.data,
+        )
+        db.session.add(study_session)
+        db.session.commit()
+
+        return redirect(url_for("organization.organized_sessions"))
         
     return render_template('create_session.html', form=form, modules=modules)
 
