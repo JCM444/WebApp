@@ -92,11 +92,15 @@ mark {
 
 .btn {
     --bs-btn-border-radius: 4px;
+    --bs-btn-font-family: "Barlow", sans-serif;
+    --bs-btn-font-weight: 600;
+}
+
+/* nicht für btn-sm: .btn käme nach Bootstrap und würde seine kleine Größe überschreiben */
+.btn:not(.btn-sm) {
     --bs-btn-padding-x: 24px;
     --bs-btn-padding-y: 12px;
-    --bs-btn-font-family: "Barlow", sans-serif;
     --bs-btn-font-size: 16px;
-    --bs-btn-font-weight: 600;
 }
 
 .btn-primary {
