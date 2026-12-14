@@ -128,7 +128,8 @@ mark {
 
 /* spalte 5 nur das macro "actions" bekommt*/
 .session-row.has-actions {
-    grid-template-columns: 160px 1fr 260px 220px 160px;
+    grid-template-columns: 140px minmax(0, 2fr) minmax(0, 1fr) 140px auto;
+    column-gap: 16px;
 }
 .session-actions {
         justify-self: end;

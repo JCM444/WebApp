@@ -7,4 +7,4 @@
 - [02: Wie strukturieren wir die Navigation zwischen dem Finden, Organisieren und Verwalten von Lernsessions?](dd-02.md) (Johannes Müller)
 - [03: Wie erhalten und integrieren wir die Moduldaten der HWR Berlin?](dd-03.md) (Ahmed Bauer)
 - [04: Auswahl von HWR-Modulen bei der Session-Erstellung](dd-04.md) (Helen Wolf)
-
+- [05: Wie setzen wir die Suche nach Lernsessions um?](dd-05.md) (Jakob Mehl)
