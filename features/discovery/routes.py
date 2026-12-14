@@ -37,11 +37,14 @@ def session_detail(session_id):
     participants = db.session.scalars(
         db.select(User)
         .join(participation, User.id == participation.c.user_id)
-        .where(participation.c.study_session_id == session_id)
+        .where(
+            participation.c.study_session_id == session_id,
+            User.id != study_session.organizer_id,
+        )
         .order_by(User.display_name)
     ).all()
 
-    taken = len(participants)
+    taken = len(participants) + 1
     free = study_session.max_participants - taken
     joined = any(p.id == user.id for p in participants)
     is_organizer = study_session.organizer_id == user.id

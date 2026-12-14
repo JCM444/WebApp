@@ -15,10 +15,16 @@ def get_all_sessions():
 
 
 def count_participants(session_id):
-    """Wie viele Personen sind einer Session beigetreten?"""
+    """Zählt den Organisator und alle weiteren Teilnehmer einer Session."""
+    p = participation.c
+
     return db.session.execute(
-        db.select(db.func.count())
+        db.select(db.func.count() + 1)
         .select_from(participation)
-        .where(participation.c.study_session_id == session_id)
+        .join(StudySession, StudySession.id == p.study_session_id)
+        .where(
+            p.study_session_id == session_id,
+            p.user_id != StudySession.organizer_id,
+        )
     ).scalar()
 
