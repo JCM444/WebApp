@@ -3,6 +3,7 @@ from datetime import datetime
 from flask import Blueprint, redirect, render_template, url_for
 
 from db import db
+from features.discovery.services import count_participants
 from features.identity.auth import current_user
 from .forms import CreateSessionForm
 from .models import Module, StudySession
@@ -60,7 +61,8 @@ def organized_sessions():
         "organized_sessions.html",
         active_tab="organized",
         sessions=sessions,
-        now=datetime.now()
+        now=datetime.now(),
+        count_participants=count_participants,
     )
 
 @bp.post("/meine-sessions/organisiert/<int:session_id>/cancel")
