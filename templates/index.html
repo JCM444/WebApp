@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros/sessions.html" import session_row %}
 
 {% block content %}
 <div class="row align-items-end">
@@ -9,10 +10,28 @@
   </div>
   <div class="col-lg-5">
     <p class="text-primary fs-5">Finde passende Lernsessions oder organisiere selbst eine Lerngruppe.</p>
+    {% if session.get('user_id') %}
     <div class="d-flex gap-3">
       <a class="btn btn-primary" href="{{ url_for('discovery.index') }}">Lernsession finden</a>
       <a class="btn btn-outline-primary" href="{{ url_for('organization.create_session') }}">Session organisieren</a>
     </div>
+    {% else %}
+    <a class="btn btn-primary" href="{{ url_for('identity.login') }}">Mit Hochschul-Login anmelden</a>
+    {% endif %}
   </div>
 </div>
+
+{% if sessions %}
+<section class="mt-5">
+  <div class="d-flex justify-content-between align-items-baseline gap-3 border-bottom border-2 border-primary">
+    <h2 class="fs-1 fw-semibold text-primary">Demnächst</h2>
+    <a class="text-primary" href="{{ url_for('discovery.index') }}">Alle Sessions ansehen</a>
+  </div>
+  {% for s in sessions %}
+    {{ session_row(s, taken=count_participants(s.id), detail_url=url_for('discovery.session_detail', session_id=s.id)) }}
+  {% endfor %}
+</section>
+{% elif not session.get('user_id') %}
+<p class="text-primary fs-5 mt-5">Sessions sind nur für angemeldete HWR-Studierende sichtbar.</p>
+{% endif %}
 {% endblock %}

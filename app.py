@@ -5,10 +5,11 @@ from db import init_db
 from filters import german_date
 
 from features.identity.routes import bp as identity_bp
-from features.identity.auth import require_login
+from features.identity.auth import require_login, current_user
 from features.discovery.routes import bp as discovery_bp
 from features.organization.routes import bp as organization_bp
 from features.participation.routes import bp as participation_bp
+from features.discovery.services import get_all_sessions, count_participants
 
 app = Flask(__name__)
 app.add_template_filter(german_date)
@@ -31,4 +32,7 @@ app.before_request(require_login)
 
 @app.route('/')
 def index():
-    return render_template("index.html")
+    sessions = []
+    if current_user():
+        sessions = get_all_sessions()[:3]
+    return render_template("index.html", sessions=sessions, count_participants=count_participants)
