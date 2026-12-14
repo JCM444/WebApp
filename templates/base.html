@@ -21,10 +21,17 @@
             </div>
             {% if session.get("user_id") %}
                 <div class="navbar-nav flex-row align-items-center gap-2">
-                    <a class="nav-link{% if request.blueprint == 'discovery' %} active{% endif %}" href="{{ url_for('discovery.index') }}">Entdecken</a>
-                    <a class="nav-link{% if request.endpoint == 'organization.create_session' %} active{% endif %}" href="{{ url_for('organization.create_session') }}">Organisieren</a>
-                    <a class="nav-link{% if request.endpoint in ['participation.my_sessions', 'organization.organized_sessions'] %} active{% endif %}" href="{{ url_for('participation.my_sessions') }}">Meine Sessions</a>
+                     {% set from_my_sessions = request.endpoint == 'discovery.session_detail'
+                        and request.args.get('source') in ['participations', 'organized'] %}
 
+                    <a class="nav-link{% if request.blueprint == 'discovery' and not from_my_sessions %} active{% endif %}"
+                       href="{{ url_for('discovery.index') }}">Entdecken</a>
+
+                    <a class="nav-link{% if request.endpoint == 'organization.create_session' %} active{% endif %}"
+                       href="{{ url_for('organization.create_session') }}">Organisieren</a>
+
+                    <a class="nav-link{% if request.endpoint in ['participation.my_sessions', 'organization.organized_sessions'] or from_my_sessions %} active{% endif %}"
+                       href="{{ url_for('participation.my_sessions') }}">Meine Sessions</a>
                     <a class="text-decoration-none" href="{{ url_for ('identity.profile') }}">
                         <span class="avatar">
                             <i class="bi bi-person-fill"></i>
