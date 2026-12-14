@@ -67,11 +67,17 @@ def organized_sessions():
 def cancel_session(session_id):
     user = current_user()
     session = db.session.get(StudySession, session_id)
+    now = datetime.now()
 
-    if session is None or session.organizer_id != user.id:
+    if (
+        session is None
+        or session.organizer_id != user.id
+        or session.cancelled_at is not None
+        or session.date <= now
+    ):
         return redirect(url_for("organization.organized_sessions"))
 
-    session.cancelled_at = datetime.now()
+    session.cancelled_at = now
     db.session.commit()
 
     return redirect(url_for("organization.organized_sessions"))
