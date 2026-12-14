@@ -60,6 +60,7 @@ def organized_sessions():
         "organized_sessions.html",
         active_tab="organized",
         sessions=sessions,
+        now=datetime.now()
     )
 
 @bp.post("/meine-sessions/organisiert/<int:session_id>/cancel")
