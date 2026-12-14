@@ -12,47 +12,93 @@
   <a class="btn btn-primary" href="{{ url_for('organization.create_session') }}">Session organisieren</a>
 </div>
 
-
 {% for message in get_flashed_messages() %}
   <p class="alert alert-warning">{{ message }}</p>
 {% endfor %}
+<div class="row g-5">
 
-{% for s in sessions %}
-  {% set taken = count_participants(s.id) %}
-  {% set joined = s.id in joined_ids %}
-  {% set is_organizer = s.organizer_id == session.get('user_id') %}
+  {# Linke Spalte: Filter. Jeder Link behält die anderen Filter bei. #}
+  <aside class="col-lg-3">
+    <h2 class="fs-6 fw-semibold text-primary">Modul</h2>
+    <a class="filter-link {% if not module_id %}active{% endif %}"
+       href="{{ url_for('discovery.index', q=q or None, period=period) }}">
+      Alle Sessions <span class="filter-count">{{ count_all_modules }}</span>
+    </a>
+    {% for module, count in modules %}
+      <a class="filter-link {% if module.id == module_id %}active{% endif %}"
+         href="{{ url_for('discovery.index', q=q or None, module=module.id, period=period) }}">
+        {{ module.name }} <span class="filter-count">{{ count }}</span>
+      </a>
+    {% endfor %}
 
-  {% set actions %}
-    {% if not is_organizer and not joined and taken < s.max_participants %}
-      <form method="post"
-            action="{{ url_for('participation.join_session', session_id=s.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button class="btn btn-primary btn-sm">Beitreten</button>
-      </form>
+    <h2 class="fs-6 fw-semibold text-primary mt-4">Zeitraum</h2>
+    <a class="filter-link {% if not period %}active{% endif %}"
+       href="{{ url_for('discovery.index', q=q or None, module=module_id) }}">
+      Alle Termine <span class="filter-count">{{ count_all_dates }}</span>
+    </a>
+    <a class="filter-link {% if period == 7 %}active{% endif %}"
+       href="{{ url_for('discovery.index', q=q or None, module=module_id, period=7) }}">
+      Nächste 7 Tage <span class="filter-count">{{ count_next_7 }}</span>
+    </a>
+  </aside>
+
+  {# Rechte Spalte: Suchfeld und Liste #}
+  <div class="col-lg-9">
+    <form method="get" action="{{ url_for('discovery.index') }}" class="search-field mb-4">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" value="{{ q }}"
+             placeholder="Modul oder Thema suchen, z. B. Python, SQL …"
+             aria-label="Sessions durchsuchen">
+      {% if module_id %}<input type="hidden" name="module" value="{{ module_id }}">{% endif %}
+      {% if period %}<input type="hidden" name="period" value="{{ period }}">{% endif %}
+    </form>
+
+  {% for s in sessions %}
+    {% set taken = count_participants(s.id) %}
+    {% set joined = s.id in joined_ids %}
+    {% set is_organizer = s.organizer_id == session.get('user_id') %}
+
+    {% set actions %}
+      {% if not is_organizer and not joined and taken < s.max_participants %}
+        <form method="post"
+              action="{{ url_for('participation.join_session', session_id=s.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-primary btn-sm">Beitreten</button>
+        </form>
+      {% endif %}
+    {% endset %}
+
+    {% call session_row(
+      s,
+      taken=taken,
+      actions=actions,
+      detail_url=url_for('discovery.session_detail', session_id=s.id)
+  ) %}
+          {% if is_organizer %}
+        <span class="text-primary">Von dir organisiert</span>
+      {% elif joined %}
+        <span class="text-success">✓ Platz bestätigt</span>
+      {% elif taken >= s.max_participants %}
+        <span>Ausgebucht</span>
+      {% endif %}
+    {% endcall %}
+  {% else %}
+        {% if q or module_id or period %}
+          <p class="text-primary">
+            Keine Sessions zu deiner Suche gefunden.
+            <a class="fw-semibold text-primary" href="{{ url_for('discovery.index') }}">Filter zurücksetzen</a>
+          </p>
+
+        {% else %}
+          <p class="text-primary">Keine Sessions vorhanden.</p>
     {% endif %}
-  {% endset %}
+  {% endfor %}
 
-  {% call session_row(
-    s,
-    taken=taken,
-    actions=actions,
-    detail_url=url_for('discovery.session_detail', session_id=s.id)
-) %}
-        {% if is_organizer %}
-      <span class="text-primary">Von dir organisiert</span>
-    {% elif joined %}
-      <span class="text-success">✓ Platz bestätigt</span>
-    {% elif taken >= s.max_participants %}
-      <span>Ausgebucht</span>
-    {% endif %}
-  {% endcall %}
+  <p class="mt-5 text-primary">
+    Noch nichts Passendes gefunden?
+    <a class="fw-semibold text-primary" href="{{ url_for('organization.create_session') }}">Starte selbst eine Lernsession.</a>
+  </p>
+</div>
 
-{% else %}
-  <p class="text-primary">Keine Sessions vorhanden.</p>
-{% endfor %}
-
-<p class="mt-5 text-primary">
-  Noch nichts Passendes gefunden?
-  <a class="fw-semibold text-primary" href="{{ url_for('organization.create_session') }}">Starte selbst eine Lernsession.</a>
-</p>
+</div>
 {% endblock %}

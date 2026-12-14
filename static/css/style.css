@@ -253,3 +253,40 @@ mark {
         gap: 4px;
     }
 }
+/* Entdecken: Filter-Seitenleiste und Suchfeld */
+.filter-link {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    color: var(--sc-primary);
+    text-decoration: none;
+}
+ 
+.filter-link.active {
+    font-weight: 600;
+    background-color: var(--sc-highlight);
+}
+ 
+.filter-count {
+    font-size: 14px;
+    color: var(--sc-muted);
+}
+ 
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    font-size: 20px;
+    color: var(--sc-primary);
+    border-bottom: 2px solid var(--sc-primary);
+}
+ 
+.search-field input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    color: var(--sc-primary);
+    background-color: transparent;
+}
+ 
