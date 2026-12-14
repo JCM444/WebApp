@@ -142,7 +142,13 @@
 
           <hr class="my-4">
 
-          {% if joined %}
+          {% if is_organizer %}
+
+            <p class="text-primary fw-semibold text-center mb-0">
+              Von dir organisiert
+            </p>
+
+          {% elif joined %}
 
             <p class="text-success fw-semibold text-center mb-0">
               ✓ Platz bestätigt

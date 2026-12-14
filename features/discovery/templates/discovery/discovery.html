@@ -20,9 +20,10 @@
 {% for s in sessions %}
   {% set taken = count_participants(s.id) %}
   {% set joined = s.id in joined_ids %}
+  {% set is_organizer = s.organizer_id == session.get('user_id') %}
 
   {% set actions %}
-    {% if not joined and taken < s.max_participants %}
+    {% if not is_organizer and not joined and taken < s.max_participants %}
       <form method="post"
             action="{{ url_for('participation.join_session', session_id=s.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -37,7 +38,9 @@
     actions=actions,
     detail_url=url_for('discovery.session_detail', session_id=s.id)
 ) %}
-    {% if joined %}
+        {% if is_organizer %}
+      <span class="text-primary">Von dir organisiert</span>
+    {% elif joined %}
       <span class="text-success">✓ Platz bestätigt</span>
     {% elif taken >= s.max_participants %}
       <span>Ausgebucht</span>

@@ -46,6 +46,7 @@ def join_session(session_id):
 
     available = db.select(db.literal(user_id), StudySession.id).where(
         StudySession.id == session_id,
+        StudySession.organizer_id != user_id,
         StudySession.cancelled_at.is_(None),
         StudySession.date > datetime.now(),
         taken < StudySession.max_participants,
