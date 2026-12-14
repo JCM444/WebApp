@@ -1,30 +1,98 @@
 # Study Circle
 
-| Name | Zielnote |
-|---|---|
-| Jakob Mehl | 1.0 |
-| Helen Wolf | 1.0 |
-| Johannes Müller | 1.0 |
-| Ahmed Bauer | 1.0 |
+Study Circle ist eine Webanwendung für Studierende der HWR Berlin,
+die gemeinsam lernen und sich auf Prüfungen vorbereiten möchten.
+Studierende können modulbezogene Lernsessions organisieren,
+finden und ihnen direkt beitreten.
 
-## Persönliche Lernziele
+![](docs/assets/images/real-screenshot-startseite.png)
 
-### Jakob Mehl
-- Allgemeinverständnis im Programmieren erhöhen und Fähigkeiten verbessern
-- Git vollständig beherrschen
-- Systematisch Arbeiten beim Programmieren können
+## Funktionen
 
-### Helen Wolf
-- Die Programmiersprache Python lernen und nutzen.
-- Mit GitHub arbeiten, sowie die Zusammenarbeit im Team durch Git-Workflows nachzuvollziehen.
-- Product Discovery mit Design Thinking anwenden und zur Problemlösung nutzen.
+- Anmeldung über den Hochschulaccount mittels Studid
+- Suche und Filterung von Lernsessions
+- Erstellung und Organisation eigener Lernsessions
+- Beitritt zu Lernsessions und Verwaltung eigener Teilnahmen
 
-### Johannes Müller
-- Meine Python Kenntnisse verbessern und Flask kennenlernen.
-- Besser verstehen, wie Frontend, Backend und Datenbanken zusammenarbeiten.
+## Setup
 
-### Ahmed Bauer
-- Erfahrungen in Python, Flask und SQLAlchemy sammeln und neue Technologien lernen.
-- Kenntnisse in Softwarearchitektur vertiefen und technische Entscheidungen nachvollziehbar dokumentieren.
-- Lernen, wie man durch Product Discovery echte Nutzerbedürfnisse erkennt und daraus passende Lösungen entwickelt.
-- Den gesamten Entwicklungsprozess von der ersten Idee bis zur funktionsfähigen Webanwendung durchlaufen.
+### 1. Repository klonen
+
+```bash
+git clone https://github.com/JCM444/WebApp.git
+cd WebApp
+```
+
+### 2. Virtuelle Umgebung erstellen
+
+```bash
+python -m venv .venv
+```
+
+Aktivierung unter Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Aktivierung unter macOS und Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Abhängigkeiten installieren
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Anwendung starten
+
+```bash
+flask run
+```
+
+Die Anwendung ist anschließend unter
+http://127.0.0.1:5000 erreichbar.
+
+Die SQLite-Datenbank befindet sich unter `instance/app.db`.
+Die Datenbanktabellen und Demo-Nutzer werden bei Bedarf
+beim Start der Anwendung angelegt.
+
+## Demo-Zugang
+
+Zum Testen der Anwendung stehen auf der Login-Seite zwei
+Demo-Nutzer zur Verfügung:
+
+- Sarah
+- Johannes
+
+Dadurch kann die Anwendung auch ohne Hochschulaccount
+getestet werden.
+
+## Dokumentation
+
+- [Value Proposition](docs/01-value-proposition.md)
+- [Product Rules](docs/02-product-rules.md)
+- [Data Model](docs/03-data-model.md)
+- [Design Decisions](docs/design-decisions/README.md)
+
+## Team und Verantwortlichkeiten
+
+Jedes Teammitglied verantwortet ein Vertical Feature, das
+die Benutzeroberfläche, Anwendungslogik und Datenintegration
+der jeweiligen Funktion umfasst.
+
+Zusätzlich übernimmt jedes Teammitglied ein Portfolio mit
+featureübergreifenden Aufgaben.
+
+| Name | Vertical Feature | Portfolio |
+|---|---|---|
+| Jakob Mehl | A – Discovery | A – Discovery Process, API |
+| Helen Wolf | B – Organization | B – App Scope, Data Integration |
+| Johannes Müller | C – Participation | C – User Experience, Design & Code Coherence |
+| Ahmed Bauer | D – Identity | D – Product Rules, Documentation Quality, Repository Delivery |
+
+Die individuellen Beiträge, Lernziele und Arbeitstagebücher
+befinden sich unter [Contributions](docs/contributions/).
