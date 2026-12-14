@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request
 
 from db import db
 from features.identity.auth import current_user
@@ -13,7 +13,12 @@ bp = Blueprint("discovery", __name__, template_folder="templates")
 
 @bp.get("/sessions")
 def index():
-    sessions = services.get_all_sessions()
+    q = request.args.get("q", "").strip()
+    module_id = request.args.get("module", type=int)
+    period = request.args.get("period", type=int)
+
+    sessions = services.get_all_sessions(q, module_id, period)
+    sessions_any_module = services.get_all_sessions(q, None, period)
 
     joined_ids = set(db.session.scalars(
         db.select(participation.c.study_session_id)
@@ -25,6 +30,13 @@ def index():
         sessions=sessions,
         joined_ids=joined_ids,
         count_participants=services.count_participants,
+        q=q,
+        module_id=module_id,
+        period=period,
+        modules=services.count_by_module(sessions_any_module),
+        count_all_modules=len(sessions_any_module),
+        count_all_dates=len(services.get_all_sessions(q, module_id, None)),
+        count_next_7=len(services.get_all_sessions(q, module_id, 7)),
     )
 
 @bp.get("/sessions/<int:session_id>")

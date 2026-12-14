@@ -1,17 +1,38 @@
-from datetime import datetime
+from datetime import datetime, timedelta
+from collections import Counter
 from db import db
-from features.organization.models import StudySession
+from features.organization.models import Module, StudySession
 from features.participation.models import participation
 
 
-def get_all_sessions():
-    """Alle kommenden, nicht abgesagten Sessions, nach Datum sortiert."""
-    return db.session.execute(
+def get_all_sessions(q="", module_id=None, period=None):
+    """Anstehende, nicht abgesagte Sessions, optional gefilter, nach Datum sortiert """
+    query = (
         db.select(StudySession)
         .filter_by(cancelled_at=None)
         .where(StudySession.date >= datetime.now())
-        .order_by(StudySession.date)
-    ).scalars().all()
+        .join(StudySession.module)
+    )
+
+    if q:
+        pattern = f"%{q}%"
+        query = query.where(db.or_(
+            StudySession.title.ilike(pattern),
+            Module.name.ilike(pattern),
+        ))
+
+    if module_id:
+        query = query.where(StudySession.module_id == module_id)
+
+    if period:
+        query = query.where(StudySession.date <= datetime.now() + timedelta(days=period))
+
+    return db.session.execute(query.order_by(StudySession.date)).scalars().all()
+
+def count_by_module(sessions):
+    """ Zählt Sessioms pro Modul für die Seitenleiste, alphabetisch sortiert """
+    counts = Counter(s.module for s in sessions)
+    return sorted(counts.items(), key=lambda item: item[0].name)
 
 
 def count_participants(session_id):
