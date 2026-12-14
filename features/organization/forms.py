@@ -24,7 +24,7 @@ class CreateSessionForm(FlaskForm):
     date = DateField("Datum", default=date.today, validators=[DataRequired()])
     time = TimeField("Uhrzeit", default=time(11, 0), validators=[DataRequired()])
     location = StringField(
-        "Ort",
+        "Ort/ Link",
         validators=[DataRequired(), Length(max=200)],
         render_kw={"placeholder": "z.B. Raum 101, Gebäude A"},
     )
