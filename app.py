@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from flask_bootstrap import Bootstrap5
 from flask_wtf import CSRFProtect
+from werkzeug.exceptions import HTTPException
 from db import init_db
 from filters import german_date
 
@@ -29,6 +30,18 @@ app.register_blueprint(organization_bp)
 app.register_blueprint(participation_bp)
 
 app.before_request(require_login)
+
+ERROR_TITLES = {
+    403: "Kein Zugriff",
+    404: "Seite nicht gefunden",
+    500: "Etwas ist schiefgelaufen",
+    502: "Dienst nicht erreichbar",
+}
+
+@app.errorhandler(HTTPException)
+def error_page(error):
+    title = ERROR_TITLES.get(error.code, error.name)
+    return render_template("error.html", code=error.code, title=title, text=error.description), error.code
 
 @app.route('/')
 def index():

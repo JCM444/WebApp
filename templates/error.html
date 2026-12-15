@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} – Study Circle{% endblock %}
+
+{% block content %}
+<h1 class="display-1 fw-bold text-primary">
+  <mark>{{ code }}</mark><br>{{ title }}
+</h1>
+<p class="text-primary fs-5 mb-4">{{ text }}</p>
+<a class="btn btn-primary" href="{{ url_for('index') }}">Zur Startseite</a>
+{% endblock %}
