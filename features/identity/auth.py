@@ -1,4 +1,4 @@
-from flask import redirect, request, url_for, session
+from flask import redirect, request, url_for, session, jsonify
 
 from db import db
 from .models import User
@@ -30,4 +30,8 @@ def require_login():
 
     if not current_user():
         session.clear()
+        if request.path.startswith("/api/"):
+            return jsonify(error="Anmeldung erforderlich."), 401, {
+                "WWW-Authenticate": 'Session realm="Study Circle"'
+            }
         return redirect(url_for("identity.login"))

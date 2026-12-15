@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from flask import Blueprint, render_template, redirect, url_for, flash
+from flask import Blueprint, render_template, redirect, url_for, flash, jsonify
 
 from db import db
 from features.identity.auth import current_user
@@ -26,6 +26,36 @@ def my_sessions():
         sessions=sessions,
         now=datetime.now()
     )
+
+@bp.get("/api/me/sessions")
+def api_my_sessions():
+    user_id = current_user().id
+
+    joined_ids = db.select(participation.c.study_session_id).where(
+        participation.c.user_id == user_id
+    )
+
+    sessions = db.session.scalars(
+        db.select(StudySession)
+        .where(db.or_(
+            StudySession.organizer_id == user_id,
+            StudySession.id.in_(joined_ids)
+        ))
+        .order_by(StudySession.date, StudySession.id)
+    ).all()
+
+    result = []
+    for s in sessions:
+        result.append({
+            "id": s.id,
+            "title": s.title,
+            "date": s.date.isoformat(timespec="seconds"),
+            "location": s.location,
+            "role": "organizer" if s.organizer_id == user_id else "participant",
+            "cancelled": s.cancelled_at is not None
+        })
+
+    return jsonify(result), 200, {"Cache-Control": "no-store"}
 
 @bp.post("/sessions/<int:session_id>/beitreten")
 def join_session(session_id):
