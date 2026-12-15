@@ -71,6 +71,31 @@ Demo-Nutzer zur Verfügung:
 Dadurch kann die Anwendung auch ohne Hochschulaccount
 getestet werden.
 
+## API
+
+`GET /api/me/sessions` liefert alle Lernsessions des angemeldeten
+Nutzers (organisiert und beigetreten), nach Datum sortiert.
+Die Anmeldung erfolgt über das Session-Cookie: erst im Browser
+einloggen, dann den Endpunkt im selben Browser aufrufen.
+
+```json
+[
+  {
+    "id": 2,
+    "title": "SQL-Klausurvorbereitung",
+    "date": "2027-01-14T14:00:00",
+    "location": "HWR Bibliothek, Tisch 4",
+    "role": "organizer",
+    "cancelled": false
+  }
+]
+```
+
+- `role`: `organizer` oder `participant`
+- Ohne Anmeldung: `401` mit `{"error": "Anmeldung erforderlich."}`
+
+Begründung: [Design Decision 07](docs/design-decisions/dd-07.md)
+
 ## Dokumentation
 
 - [Value Proposition](docs/01-value-proposition.md)
