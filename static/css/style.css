@@ -128,12 +128,16 @@ mark {
 
 /* spalte 5 nur das macro "actions" bekommt*/
 .session-row.has-actions {
-    grid-template-columns: 140px minmax(0, 2fr) minmax(0, 1fr) 140px auto;
+    grid-template-columns: 140px minmax(0, 2fr) minmax(0, 1fr) 240px auto;
     column-gap: 16px;
 }
 .session-actions {
         justify-self: end;
 }
+.session-actions .btn {
+    white-space: nowrap;
+}
+
 /*vergangene Sessions grau*/
 .session-row.is-past .session-start,
 .session-row.is-past .session-main {
