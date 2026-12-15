@@ -8,7 +8,7 @@
 ## Organisation
 
 - Jede Lernsession muss einem Modul der HWR Berlin zugeordnet sein und bei der Erstellung in der Zukunft liegen.
-- Eine Lernsession umfasst mindestens zwei Personen.
+- Eine Lernsession umfasst mindestens zwei und höchstens 15 Personen.
 - Nur der Organisator kann seine Lernsession vor ihrem Beginn absagen.
 
 ## Teilnahme
