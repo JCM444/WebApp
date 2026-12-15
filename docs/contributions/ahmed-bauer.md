@@ -75,14 +75,17 @@ Ich habe Portfolio D in unserem Team übernommen.
 | :-- | :-- |
 | **Product Rules** | |
 | Identify shared product rules | [Product Rules](../02-product-rules.md), [e4b615b](https://github.com/JCM444/WebApp/commit/e4b615b), [DD-00](../design-decisions/dd-00.md) |
+| | *15.12.:* Obergrenze 15 Teilnehmer ergänzt ([e827980](https://github.com/JCM444/WebApp/commit/e827980)), deckt sich mit dem Formular (`NumberRange(min=2, max=15)`). |
 | Integrate domain behavior | *14.12.:* Implementierung gegen die Product Rules geprüft; fehlende Validierungen identifiziert: Mindestteilnehmerzahl 2 (Formular erlaubte 1), Startzeit bei Erstellung in der Zukunft, Absagen nur vor Beginn und nur wenn icht bereits abgesagt, Organisator zählt als Teilnehmerplatz |
 | | Umsetzung durch Teammitglieder: Johannes ([520329c](https://github.com/JCM444/WebApp/commit/520329c)), Helen ([c0e7814](https://github.com/JCM444/WebApp/commit/c0e7814), [6a09dd9](https://github.com/JCM444/WebApp/commit/6a09dd9)) |
-| Align HTML and API behavior |   |
+| Align HTML and API behavior | *15.12.:* `/api/me/sessions` ([DD-07](../design-decisions/dd-07.md))  |
 | **Documentation Quality** | |
 | Maintain documentation structure | [DD-Übersicht](../design-decisions/README.md) ([b5c6904](https://github.com/JCM444/WebApp/commit/b5c6904)) |
 | Coordinate documentation quality | [Data Model](../03-data-model.md) ([5e0c26e](https://github.com/JCM444/WebApp/commit/5e0c26e)); *15.12.:* gegen die Models abgeglichen, keine Abweichungen |
+| | *15.12.:* [Value Proposition](../01-value-proposition.md) gegen die Implementierung geprüft. Abweichungen: Sessions sind für alle angemeldeten Nutzer sichtbar, nicht nur für Studierende des Moduls |
 | Review design decisions | *15.12.:* Befunde: [DD-05](../design-decisions/dd-05.md) trägt die Überschrift „04“, [DD-06](../design-decisions/dd-06.md) fehlt in der [DD-Übersicht](../design-decisions/README.md). Jakob (Lead beider DDs) darüber informiert. |
-| Verify contribution documentation |  |
+| | *15.12.:* DD-05 und DD-06 von Jakob korrigiert ([34b74da](https://github.com/JCM444/WebApp/commit/34b74da)). |
+| Verify contribution documentation | *15.12.:* Contributor-Dateien geprüft. Helen: Rücklink ergänzt ([c278506](https://github.com/JCM444/WebApp/commit/c278506))|
 | **Repository Delivery** | |
 | Coordinate release identification |  |
 | Verify readme instructions | [Root-README](../../README.md) ([021fd74](https://github.com/JCM444/WebApp/commit/021fd74)) |
