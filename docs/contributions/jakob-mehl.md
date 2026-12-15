@@ -65,8 +65,8 @@ In diesem Projekt bin ich verantwortich für den bereich "Entdecken". Dort finde
 | Deutsches Datum Filter `german_date` und CSS für die Session-Liste | [45969cc](https://github.com/JCM444/WebApp/commit/45969cc) | [Flask: Registering Filters](https://flask.palletsprojects.com/en/stable/templating/#registering-filters) |
 | Suche und Filter (Modul, Zeitraum) in `get_all_sessions` | [535b7f7](https://github.com/JCM444/WebApp/commit/535b7f7) | [FSWD: SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask: Request-Daten](https://flask.palletsprojects.com/en/stable/quickstart/#accessing-request-data) |
 | Suchfeld und Filter-Seitenleiste in der Oberfläche | [7ee38b8](https://github.com/JCM444/WebApp/commit/7ee38b8) | [Bootstrap Grid](https://getbootstrap.com/docs/5.3/layout/grid/) |
-| Design Decision zur Suche | [DD-05](../../design-decisions/dd-05.md), [47a6ce5](https://github.com/JCM444/WebApp/commit/47a6ce5) | [FSWD: Design Decisions](https://hwrberlin.github.io/fswd/design-decisions.html) |
-| Design Decision zum Session-Macro | [DD-06](../../design-decisions/dd-06.md), [84a0bbb](https://github.com/JCM444/WebApp/commit/84a0bbb) | [Jinja Template Designer Documentation](https://jinja.palletsprojects.com/en/stable/templates/) |
+| Design Decision zur Suche | [DD-05](../design-decisions/dd-05.md), [47a6ce5](https://github.com/JCM444/WebApp/commit/47a6ce5) | [FSWD: Design Decisions](https://hwrberlin.github.io/fswd/design-decisions.html) |
+| Design Decision zum Session-Macro | [DD-06](../design-decisions/dd-06.md), [84a0bbb](https://github.com/JCM444/WebApp/commit/84a0bbb) | [Jinja Template Designer Documentation](https://jinja.palletsprojects.com/en/stable/templates/) |
 
 ---
 
@@ -79,8 +79,8 @@ Ich habe **Portfolio A** in unserer **4er Gruppe** übernommen.
 | :-- | :-- |
 | **Discovery Process** | |
 | Plan discovery activities | Mit der Gruppe in Person und auf Whatsapp besprochen |
-| Maintain discovery evidence | [Umfrage Nachhilfe (CSV)](../../assets/csv/Umfrage%20Nachhilfe.csv), [ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555) |
-| | Happy Paths: [HappyPath](../../assets/images/HappyPath.jpeg), [DS_HappyPath](../../assets/images/DS_HappyPath.jpeg), [SS_HappyPath](../../assets/images/SS_HappyPath.jpeg), [48248be](https://github.com/JCM444/WebApp/commit/48248be) |
+| Maintain discovery evidence | [Umfrage Nachhilfe (CSV)](../assets/csv/Umfrage%20Nachhilfe.csv), [ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555) |
+| | Happy Paths: [HappyPath](../assets/images/HappyPath.jpeg), [DS_HappyPath](../assets/images/DS_HappyPath.jpeg), [SS_HappyPath](../assets/images/SS_HappyPath.jpeg), [48248be](https://github.com/JCM444/WebApp/commit/48248be) |
 | Identify discovery gaps | [ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555) |
 | **API** | Übernommen von **Johannes** nach Absprache mit dem Team |
 | Define the API purpose | -||- |
@@ -88,17 +88,17 @@ Ich habe **Portfolio A** in unserer **4er Gruppe** übernommen.
 | Verify API readiness | -||- |
 
 ### Weitere Beiträge
-- Value Proposition überarbeitet ([Value Proposition](../../01-value-proposition.md), [48248be](https://github.com/JCM444/WebApp/commit/48248be), [ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555))
+- Value Proposition überarbeitet ([Value Proposition](../01-value-proposition.md), [48248be](https://github.com/JCM444/WebApp/commit/48248be), [ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555))
 - Dokumentationsstruktur bei `docs/assets` aufgeräumt ([ad0c555](https://github.com/JCM444/WebApp/commit/ad0c555))
-- Die Discovery Ergebnisse umgesetzt. Die Suche ist mit Umfragewerten und der Persona Johannes begründet ([DD-05](../../design-decisions/dd-05.md))
+- Die Discovery Ergebnisse umgesetzt. Die Suche ist mit Umfragewerten und der Persona Johannes begründet ([DD-05](../design-decisions/dd-05.md))
 - Gemeinsames Macro 'session_row' erstellt ([a9c7c7f](https://github.com/JCM444/WebApp/commit/a9c7c7f), [38e2abb](https://github.com/JCM444/WebApp/commit/38e2abb), [07db4b1](https://github.com/JCM444/WebApp/commit/07db4b1))
 
 ---
 
 ## Design Decisions that I led
 
-- [05: Wie setzen wir die Suche nach Lernsessions um?](../../design-decisions/dd-05.md)
-- [06: Wie stellen wir Lernsessions auf mehreren Seiten einheitlich dar?](../../design-decisions/dd-06.md)
+- [05: Wie setzen wir die Suche nach Lernsessions um?](../design-decisions/dd-05.md)
+- [06: Wie stellen wir Lernsessions auf mehreren Seiten einheitlich dar?](../design-decisions/dd-06.md)
 ---
 
 ## AI Directory
@@ -107,7 +107,7 @@ Ich habe **Portfolio A** in unserer **4er Gruppe** übernommen.
 
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :--     | :--            | :--                             | :--                         |
-| 01  | ChatGPT | Erklärhilfe: Jinja-Macros nachvollziehen (`{% macro %}`, `{% call %}` / `caller()`, Parameter) | `templates/macros/sessions.html` (`session_row`), [DD-06](../../design-decisions/dd-06.md) | Fragen zum Verständnis, wenn Jinja Quelle nicht gereicht hat |
-| 02  | ChatGPT | Erklärhilfe: SQLAlchemy Abfragen für Suche und Filter (`join`, `ilike`, `or_`) | `features/discovery/services.py` (`get_all_sessions`), [DD-05](../../design-decisions/dd-05.md) | Vertiefung der Vorlesungsinhalte zu SQLAlchemy |
+| 01  | ChatGPT | Erklärhilfe: Jinja-Macros nachvollziehen (`{% macro %}`, `{% call %}` / `caller()`, Parameter) | `templates/macros/sessions.html` (`session_row`), [DD-06](../design-decisions/dd-06.md) | Fragen zum Verständnis, wenn Jinja Quelle nicht gereicht hat |
+| 02  | ChatGPT | Erklärhilfe: SQLAlchemy Abfragen für Suche und Filter (`join`, `ilike`, `or_`) | `features/discovery/services.py` (`get_all_sessions`), [DD-05](../design-decisions/dd-05.md) | Vertiefung der Vorlesungsinhalte zu SQLAlchemy |
 | 03  | ChatGPT | Erklärhilfe: Flask-Blueprints, Routen und URL-Parameter (`request.args` & GET-Formulare) | `features/discovery/routes.py`, `discovery.html` (Suchfeld, Filter-Links) | Vertiefung der Vorlesungsinhalte zu Flask |
 | 04  | ChatGPT | Bugfix: Auf der Seite „Entdecken“ war der Session-Name in der Liste eingerückt | `static/css/style.css` (`.session-row.has-actions`, `.session-actions .btn`), [84a0bbb](https://github.com/JCM444/WebApp/commit/84a0bbb) | Fehler beschrieben und nach Lösungsansatz gefragt. Umgesetzt-> Spaltenbreite im Grid um einige Pixel vergrößert und `white-space: nowrap` für die Buttons ergänzt |
