@@ -97,6 +97,7 @@ Ich habe Portfolio D in unserem Team übernommen.
 - *16.–18.11.:* Grundlayout mit Navigation und CSS ([a0b0aec](https://github.com/JCM444/WebApp/commit/a0b0aec)), Aufteilung der App in Flask Blueprints je vertical feature ([31769fb](https://github.com/JCM444/WebApp/commit/31769fb)); Nutzung dem Team erklärt.
 - *10.–11.12.:* Beschaffung der HWR-Moduldaten für Helens Session-Erstellung per Python-Skript ([3132951](https://github.com/JCM444/WebApp/commit/3132951), [DD-03](../design-decisions/dd-03.md), AI #07).
 - *11.–14.12.:* Active State der Navbar ([18821df](https://github.com/JCM444/WebApp/commit/18821df)), „Demnächst" mit den drei nächsten Lernsessions auf der Startseite ([cdf5dca](https://github.com/JCM444/WebApp/commit/cdf5dca)), Button-Größen ([5ffd7b6](https://github.com/JCM444/WebApp/commit/5ffd7b6)).
+- *15.12.:* Fehlerseiten für HTTP-Fehler: gemeinsamer Handler in `app.py` und das Template `error.html`, deutsche Titel für 403, 404, 500 und 502 ([19cf80c](https://github.com/JCM444/WebApp/commit/19cf80c)
 
 ---
 
