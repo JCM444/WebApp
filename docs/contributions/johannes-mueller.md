@@ -13,13 +13,13 @@
 - Ich möchte meine Python-Kenntnisse verbessern und Flask kennenlernen.
 - Ich möchte besser verstehen, wie Frontend, Backend und Datenbank zusammenarbeiten.
 
-[Meine ursprünglichen Lernziele und meine Zielnote vom 03.11.2026][7cc69aa]
+[Meine ursprünglichen Lernziele und meine Zielnote vom 03.11.2026](https://github.com/JCM444/WebApp/commit/7cc69aa)
 
 ---
 
 ## Eidesstattliche Erklärung
 
-**Johannes Müller, Matrikelnr.: 77209599657
+**Johannes Müller, Matrikelnr.: 77209599657**
 
 Ich erkläre an Eides statt:
 
