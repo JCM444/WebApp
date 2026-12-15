@@ -8,3 +8,4 @@
 - [03: Wie erhalten und integrieren wir die Moduldaten der HWR Berlin?](dd-03.md) (Ahmed Bauer)
 - [04: Auswahl von HWR-Modulen bei der Session-Erstellung](dd-04.md) (Helen Wolf)
 - [05: Wie setzen wir die Suche nach Lernsessions um?](dd-05.md) (Jakob Mehl)
+- [06: Wie stellen wir Lernsessions auf mehreren Seiten einheitlich dar?](dd-06.md) (Jakob Mehl)

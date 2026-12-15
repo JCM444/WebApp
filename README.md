@@ -89,9 +89,9 @@ featureübergreifenden Aufgaben.
 
 | Name | Vertical Feature | Portfolio |
 |---|---|---|
-| Jakob Mehl | A – Discovery | A – Discovery Process, API |
+| Jakob Mehl | A – Discovery | A – Discovery Process, |
 | Helen Wolf | B – Organization | B – App Scope, Data Integration |
-| Johannes Müller | C – Participation | C – User Experience, Design & Code Coherence |
+| Johannes Müller | C – Participation | C – User Experience, Design & Code Coherence, API |
 | Ahmed Bauer | D – Identity | D – Product Rules, Documentation Quality, Repository Delivery |
 
 Die individuellen Beiträge, Lernziele und Arbeitstagebücher
